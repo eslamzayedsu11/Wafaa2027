@@ -1,0 +1,215 @@
+.surprise-sec {
+  min-height: 92svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.surprise-lead {
+  margin: 0 auto 38px;
+  font-family: var(--font-graphic);
+  font-weight: 400;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.heart-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 56px;
+}
+
+.surprise-bloom {
+  position: absolute;
+  width: min(560px, 120vw);
+  height: min(560px, 120vw);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(244, 217, 166, 0.42),
+    rgba(227, 168, 147, 0.14) 42%,
+    transparent 68%
+  );
+  opacity: 0;
+  transform: scale(0.25);
+  pointer-events: none;
+}
+
+.surprise-bloom.is-go {
+  animation: bloomPop 2.1s var(--ease) forwards;
+}
+
+@keyframes bloomPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.25);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+
+.heart-btn {
+  position: relative;
+  width: min(190px, 56vw);
+  height: min(190px, 56vw);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  z-index: 2;
+}
+
+.heart-halo {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  border: 1px solid rgba(227, 168, 147, 0.42);
+  pointer-events: none;
+  animation: haloExpand 3.8s var(--ease) infinite;
+}
+
+.heart-halo--2 {
+  animation-delay: 1.9s;
+}
+
+.heart-halo--3 {
+  animation-delay: 0.95s;
+  border-color: rgba(227, 168, 147, 0.24);
+}
+
+@keyframes haloExpand {
+  0% {
+    transform: scale(0.62);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.06);
+    opacity: 0;
+  }
+}
+
+.heart-shock {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 217, 166, 0.85);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.heart-shock.is-go {
+  animation: shockExpand 1.2s var(--ease) forwards;
+}
+
+@keyframes shockExpand {
+  from {
+    transform: scale(0.3);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.heart-svg {
+  width: 52%;
+  height: 52%;
+  filter: drop-shadow(0 0 22px rgba(227, 105, 127, 0.6));
+  animation: heartBeat 2.8s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+.heart-svg.is-squash {
+  animation: heartSquash 0.65s var(--ease-back) 1;
+}
+
+@keyframes heartBeat {
+  0%,
+  56%,
+  100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.075);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.045);
+  }
+}
+
+@keyframes heartSquash {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(0.86);
+  }
+  65% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.heart-hint {
+  position: absolute;
+  bottom: -26px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.74rem;
+  color: var(--ink-3);
+  transition: opacity 0.4s var(--ease);
+}
+
+.heart-hint.is-hidden {
+  opacity: 0;
+}
+
+.surprise-text {
+  max-width: 28em;
+  margin: 0 auto;
+  font-family: var(--font-norsal);
+  font-weight: 400;
+  color: var(--ink);
+  text-wrap: pretty;
+  opacity: 0;
+  transform: translateY(16px);
+  filter: blur(8px);
+  transition:
+    opacity 1.4s var(--ease),
+    transform 1.4s var(--ease),
+    filter 1.4s var(--ease);
+}
+
+.surprise-text.is-shown {
+  opacity: 1;
+  transform: translateY(0);
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heart-halo,
+  .heart-svg {
+    animation: none !important;
+  }
+  .surprise-bloom,
+  .heart-shock {
+    display: none;
+  }
+}

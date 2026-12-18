@@ -1,0 +1,187 @@
+.wishes-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+  margin-top: 38px;
+}
+
+@media (min-width: 600px) {
+  .wishes-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+}
+
+.wish-card {
+  position: relative;
+  padding: 26px 24px 27px;
+  border-radius: 20px;
+  border: 1px solid rgba(227, 176, 160, 0.15);
+  background: linear-gradient(165deg, rgba(90, 15, 42, 0.5), rgba(26, 5, 13, 0.6));
+  overflow: hidden;
+  opacity: 0;
+  transform: translateX(36px);
+  transition:
+    opacity 1s var(--ease),
+    transform 0.7s var(--ease),
+    border-color 0.7s var(--ease),
+    box-shadow 0.7s var(--ease);
+  transition-delay: calc(var(--i, 0) * 140ms);
+}
+
+.wish-card.is-left {
+  transform: translateX(-36px);
+}
+
+.wish-card.in {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (min-width: 600px) {
+  .wish-card {
+    padding: 30px 28px 32px;
+  }
+}
+
+@media (min-width: 900px) {
+  .wish-card {
+    padding: 32px 30px 34px;
+    min-height: 186px;
+  }
+}
+
+.wish-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at var(--cx, 85%) var(--cy, 15%),
+    rgba(244, 217, 166, 0.18),
+    transparent 58%
+  );
+  transition: opacity 0.45s var(--ease);
+}
+
+.wish-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(244, 217, 166, 0.4);
+  box-shadow:
+    0 22px 48px -20px rgba(0, 0, 0, 0.7),
+    0 0 28px rgba(227, 168, 147, 0.18);
+  transition-delay: 0ms;
+}
+
+.wish-card:hover::before {
+  opacity: 1;
+}
+
+.wish-card:active {
+  transform: scale(0.985);
+  transition-duration: 160ms;
+  transition-delay: 0ms;
+}
+
+.wish-spark {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+  width: 10px;
+  height: 10px;
+  fill: var(--rose-2);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wish-card.in .wish-spark {
+  animation: sparkOnce 1.1s var(--ease) calc(var(--i, 0) * 140ms + 700ms) 1 both;
+}
+
+@keyframes sparkOnce {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(0deg);
+  }
+  45% {
+    opacity: 0.9;
+    transform: scale(1.15) rotate(45deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.6) rotate(90deg);
+  }
+}
+
+.wish-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.wish-num {
+  font-family: var(--font-norsal);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  direction: ltr;
+  unicode-bidi: isolate;
+  color: rgba(227, 176, 160, 0.68);
+}
+
+.wish-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--rose);
+  stroke: var(--rose);
+  stroke-width: 1.15;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wish-icon .draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.3s var(--ease) calc(var(--i, 0) * 140ms + 220ms);
+}
+
+.wish-card.in .wish-icon .draw {
+  stroke-dashoffset: 0;
+}
+
+.wish-icon .eye-dot {
+  opacity: 0;
+  transition: opacity 0.45s var(--ease) calc(var(--i, 0) * 140ms + 1150ms);
+}
+
+.wish-card.in .wish-icon .eye-dot {
+  opacity: 1;
+}
+
+.card-text {
+  margin: 0;
+  font-family: var(--font-norsal);
+  font-weight: 400;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wish-card,
+  .wish-card.is-left {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .wish-icon .draw {
+    stroke-dashoffset: 0 !important;
+  }
+  .wish-icon .eye-dot {
+    opacity: 1 !important;
+  }
+  .wish-spark {
+    display: none;
+  }
+}

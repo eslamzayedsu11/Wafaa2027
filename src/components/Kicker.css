@@ -1,0 +1,27 @@
+.kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 auto 20px;
+  font-family: var(--font-norsal);
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--rose);
+  text-align: center;
+}
+
+.kicker::before,
+.kicker::after {
+  content: '';
+  display: block;
+  width: 26px;
+  height: 1px;
+  background: var(--line);
+}
+
+.kicker-text.is-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  letter-spacing: 0.34em;
+}

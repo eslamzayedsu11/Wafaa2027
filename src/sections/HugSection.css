@@ -1,0 +1,467 @@
+.hug-sec {
+  position: relative;
+  min-height: 80svh;
+  padding: clamp(72px, 12vh, 130px) 0 clamp(96px, 14vh, 160px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hug-stage {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: clamp(38px, 7vw, 58px) clamp(20px, 5.5vw, 36px);
+  border-radius: 28px;
+  border: 1px solid rgba(227, 176, 160, 0.22);
+  background: linear-gradient(
+    165deg,
+    rgba(90, 15, 42, 0.48),
+    rgba(26, 5, 13, 0.72) 55%,
+    rgba(11, 3, 6, 0.84)
+  );
+  box-shadow:
+    0 34px 90px -26px rgba(0, 0, 0, 0.85),
+    inset 0 0 70px rgba(227, 105, 127, 0.1),
+    inset 0 1px 0 rgba(244, 217, 166, 0.22);
+  overflow: hidden;
+  transition:
+    box-shadow 0.8s var(--ease),
+    border-color 0.8s var(--ease),
+    padding 0.65s var(--ease);
+}
+
+.hug-stage.is-hugged {
+  padding: clamp(20px, 4vw, 28px);
+  border-color: rgba(244, 217, 166, 0.56);
+  box-shadow:
+    0 38px 98px -20px rgba(0, 0, 0, 0.88),
+    0 0 76px rgba(244, 217, 166, 0.22),
+    0 0 120px rgba(227, 105, 127, 0.16),
+    inset 0 0 90px rgba(227, 105, 127, 0.16),
+    inset 0 1px 0 rgba(244, 217, 166, 0.35);
+}
+
+.hug-aura {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: min(480px, 118%);
+  height: min(480px, 118%);
+  transform: translate(-50%, -50%) scale(0.92);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(244, 217, 166, 0.26) 0%,
+    rgba(227, 105, 127, 0.16) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+  animation: hugAuraBreathe 5.5s ease-in-out infinite alternate;
+}
+
+.hug-stage.is-hugged .hug-aura {
+  animation: hugAuraWarm 2.2s var(--ease) forwards;
+}
+
+@keyframes hugAuraBreathe {
+  from {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+  to {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+@keyframes hugAuraWarm {
+  0% {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  40% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.3);
+  }
+  100% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+/* Prompt button before tap */
+.hug-prompt {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  padding: 6px 0;
+  cursor: pointer;
+}
+
+.hug-prompt.is-leaving {
+  animation: hugPromptOut 0.48s var(--ease) forwards;
+  pointer-events: none;
+}
+
+@keyframes hugPromptOut {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: none;
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.86) translateY(-10px);
+    filter: blur(6px);
+  }
+}
+
+.hug-prompt .orn {
+  margin-bottom: 18px;
+}
+
+.hug-embrace-wrap {
+  position: relative;
+  width: 170px;
+  height: 140px;
+  margin: 0 auto 18px;
+  display: grid;
+  place-items: center;
+}
+
+.hug-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hug-arc {
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  transition: transform 0.85s var(--ease-back);
+}
+
+.hug-arc--left {
+  stroke: url(#hugGradLeft);
+  transform-origin: center;
+  animation: hugSwayLeft 4.4s ease-in-out infinite alternate;
+}
+
+.hug-arc--right {
+  stroke: url(#hugGradRight);
+  transform-origin: center;
+  animation: hugSwayRight 4.4s ease-in-out infinite alternate;
+}
+
+.hug-prompt:hover .hug-arc--left {
+  animation: none;
+  transform: translateX(-2px) scale(1.04);
+}
+
+.hug-prompt:hover .hug-arc--right {
+  animation: none;
+  transform: translateX(2px) scale(1.04);
+}
+
+@keyframes hugSwayLeft {
+  from {
+    transform: translateX(-15px) rotate(-3deg);
+  }
+  to {
+    transform: translateX(-5px) rotate(1deg);
+  }
+}
+
+@keyframes hugSwayRight {
+  from {
+    transform: translateX(15px) rotate(3deg);
+  }
+  to {
+    transform: translateX(5px) rotate(-1deg);
+  }
+}
+
+.hug-center-heart {
+  transform-origin: 85px 70px;
+  filter: drop-shadow(0 0 18px rgba(227, 105, 127, 0.55));
+  animation: hugHeartBeat 2.6s ease-in-out infinite;
+}
+
+@keyframes hugHeartBeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.09);
+  }
+  60% {
+    transform: scale(1);
+  }
+}
+
+.hug-title {
+  display: inline-block;
+  margin: 0;
+  padding: 6px 26px 0.22em;
+  border-radius: 999px;
+  font-family: var(--font-amira);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 10vw, 3.4rem);
+  line-height: 1.52;
+  background: linear-gradient(
+    100deg,
+    #f4d9a6 0%,
+    #fff1cf 34%,
+    #e3a893 66%,
+    #f4d9a6 100%
+  );
+  background-size: 230% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 24px rgba(244, 217, 166, 0.28));
+  animation: shine 9s linear infinite;
+  transition: transform 0.45s var(--ease-back);
+}
+
+.hug-prompt:hover .hug-title {
+  transform: scale(1.045);
+}
+
+.hug-prompt:active .hug-title {
+  transform: scale(0.95);
+}
+
+/* Shockwave ring on tap */
+.hug-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 110px;
+  height: 110px;
+  margin-left: -55px;
+  margin-top: -55px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(244, 217, 166, 0.85);
+  pointer-events: none;
+  z-index: 5;
+  animation: hugRingExpand 1.3s var(--ease) forwards;
+}
+
+@keyframes hugRingExpand {
+  0% {
+    transform: scale(0.45);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(4.2);
+    opacity: 0;
+  }
+}
+
+/* After tap: cinematic golden-framed photo reveal (no fragile clip-path hiding) */
+.hug-reveal {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hug-photo-frame {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 8px;
+  border-radius: 22px;
+  background: linear-gradient(
+    145deg,
+    rgba(244, 217, 166, 0.72) 0%,
+    rgba(227, 168, 147, 0.34) 45%,
+    rgba(244, 217, 166, 0.6) 100%
+  );
+  box-shadow:
+    0 24px 64px -14px rgba(0, 0, 0, 0.82),
+    0 0 46px rgba(244, 217, 166, 0.32);
+  animation: hugFrameIn 1.05s var(--ease-back) both;
+}
+
+@keyframes hugFrameIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.72) translateY(24px) rotate(-3deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.025) translateY(-2px) rotate(0.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0) rotate(0deg);
+  }
+}
+
+.hug-photo-inner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1211 / 1299;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #1a050d;
+}
+
+.hug-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  animation:
+    hugPhotoDevelop 1.4s var(--ease) both,
+    hugPhotoBreath 18s ease-in-out 1.5s infinite alternate;
+}
+
+@keyframes hugPhotoDevelop {
+  0% {
+    transform: scale(1.16);
+    filter: brightness(0.7) sepia(0.32) saturate(0.85);
+  }
+  100% {
+    transform: scale(1);
+    filter: none;
+  }
+}
+
+@keyframes hugPhotoBreath {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.045);
+  }
+}
+
+.hug-photo-inner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 32px rgba(11, 3, 6, 0.34);
+}
+
+/* Diagonal golden light sheen sweep */
+.hug-photo-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 16px;
+  z-index: 2;
+}
+
+.hug-photo-sheen::after {
+  content: '';
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: -45%;
+  width: 38%;
+  transform: skewX(-24deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 241, 207, 0.62),
+    transparent
+  );
+  animation: hugSheenSweep 1.25s var(--ease) 0.75s 1 both;
+}
+
+@keyframes hugSheenSweep {
+  0% {
+    left: -45%;
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    left: 145%;
+    opacity: 0;
+  }
+}
+
+/* Corner golden 4-point sparkles */
+.hug-corner-spark {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  fill: #fff1cf;
+  filter: drop-shadow(0 0 8px rgba(244, 217, 166, 0.85));
+  pointer-events: none;
+  z-index: 4;
+  animation: hugSparkTwinkle 2.8s ease-in-out infinite;
+}
+
+.hug-corner-spark--1 {
+  top: -6px;
+  right: -6px;
+  animation-delay: 0.6s;
+}
+.hug-corner-spark--2 {
+  top: -6px;
+  left: -6px;
+  animation-delay: 1.2s;
+}
+.hug-corner-spark--3 {
+  bottom: -6px;
+  right: -6px;
+  animation-delay: 1.7s;
+}
+.hug-corner-spark--4 {
+  bottom: -6px;
+  left: -6px;
+  animation-delay: 2.2s;
+}
+
+@keyframes hugSparkTwinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.45) rotate(0deg);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.2) rotate(45deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hug-title,
+  .hug-photo-frame,
+  .hug-photo,
+  .hug-aura,
+  .hug-arc,
+  .hug-center-heart,
+  .hug-corner-spark {
+    animation: none !important;
+  }
+  .hug-ring,
+  .hug-photo-sheen {
+    display: none;
+  }
+}

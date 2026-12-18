@@ -1,0 +1,101 @@
+.burst-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.p-heart {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: var(--sz, 16px);
+  height: var(--sz, 16px);
+  margin-left: calc(var(--sz, 16px) * -0.5);
+  margin-top: calc(var(--sz, 16px) * -0.5);
+  color: var(--c, #e3697f);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.p-heart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+.p-heart.is-burst {
+  animation: burstHeart var(--dur, 1.45s) var(--ease) forwards;
+}
+
+.p-heart.is-click {
+  animation: clickHeart 2.6s var(--ease) forwards;
+}
+
+@keyframes burstHeart {
+  0% {
+    transform: translate3d(var(--sx), var(--sy), 0) scale(0.35) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(calc(var(--sx) + var(--bx)), calc(var(--sy) + var(--by)), 0)
+      scale(1.05) rotate(var(--br));
+    opacity: 0;
+  }
+}
+
+@keyframes clickHeart {
+  0% {
+    transform: translate3d(var(--sx), var(--sy), 0) scale(0.5) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.88;
+    transform: translate3d(var(--sx), calc(var(--sy) - 18px), 0) scale(1) rotate(var(--br));
+  }
+  100% {
+    transform: translate3d(calc(var(--sx) + var(--bx)), calc(var(--sy) - 170px), 0) scale(0.75)
+      rotate(calc(var(--br) * 2));
+    opacity: 0;
+  }
+}
+
+.p-spark {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: var(--sz, 3px);
+  height: var(--sz, 3px);
+  border-radius: 50%;
+  background: var(--c, #f4d9a6);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.p-spark.is-go {
+  animation: sparkRise 0.7s var(--ease) forwards;
+}
+
+@keyframes sparkRise {
+  0% {
+    transform: translate3d(var(--sx), var(--sy), 0) scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(calc(var(--sx) + var(--bx)), calc(var(--sy) - 14px), 0) scale(0.2);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burst-layer {
+    display: none;
+  }
+}

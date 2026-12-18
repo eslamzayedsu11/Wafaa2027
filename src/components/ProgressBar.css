@@ -1,0 +1,13 @@
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 50;
+  pointer-events: none;
+  background: linear-gradient(270deg, transparent 0%, var(--rose) 50%, var(--rose-2) 100%);
+  box-shadow: 0 0 12px rgba(227, 168, 147, 0.55);
+  transform-origin: right center;
+  transform: scaleX(0);
+}

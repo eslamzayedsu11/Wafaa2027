@@ -1,0 +1,25 @@
+.name{font-size:clamp(2.5rem,12vw,5.2rem);line-height:1.56;letter-spacing:0}
+.headline{font-size:clamp(1.2rem,4.9vw,1.8rem);line-height:1.75}
+.intro-title{font-size:clamp(1.55rem,6.4vw,2.6rem);line-height:1.9}
+.sec-title{font-size:clamp(1.28rem,5.2vw,1.85rem);line-height:1.95}
+.surprise-lead{font-size:clamp(1.3rem,5.4vw,1.95rem);line-height:1.95}
+.letter-p{font-size:clamp(1rem,4vw,1.16rem);line-height:2.1}
+.letter-sign{font-size:clamp(1.05rem,4.2vw,1.3rem)}
+.card-text{font-size:clamp(1.02rem,4.2vw,1.18rem);line-height:1.85}
+.surprise-text{font-size:clamp(1.04rem,4.3vw,1.3rem);line-height:2.05}
+.final-line{font-size:clamp(1.15rem,4.8vw,1.7rem);line-height:1.85}
+.final-love{font-size:clamp(1.18rem,5vw,1.65rem);line-height:1.85}
+.year{letter-spacing:.01em}
+.cap,.feature-cap{font-size:clamp(.95rem,3.7vw,1.06rem);line-height:1.85}
+@media(min-width:900px){
+  .name{font-size:5.4rem}.headline{font-size:1.9rem}.intro-title{font-size:2.5rem}
+  .sec-title{font-size:1.95rem}.surprise-lead{font-size:2rem}.letter-p{font-size:1.18rem}
+  .card-text{font-size:1.2rem}.surprise-text{font-size:1.34rem}.final-line{font-size:1.75rem}
+  .cap{font-size:1.06rem}
+}
+@media(min-width:1200px){.name{font-size:5.8rem}}
+@media(max-width:359px){
+  .intro-title{font-size:1.6rem}
+  .name{font-size:2.85rem}
+  .wish-card{padding:22px 18px 24px}
+}

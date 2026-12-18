@@ -1,0 +1,132 @@
+.countdown {
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+.cd-label {
+  margin: 0 0 10px;
+  font-family: var(--font-norsal);
+  font-size: 0.78rem;
+  color: var(--ink-3);
+}
+
+.cd-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  direction: rtl;
+}
+
+.cd-cell {
+  position: relative;
+  min-width: 62px;
+  padding: 12px 10px 10px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: linear-gradient(165deg, rgba(90, 15, 42, 0.45), rgba(26, 5, 13, 0.55));
+  transition:
+    border-color 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
+}
+
+.cd-row.is-urgent .cd-cell {
+  border-color: rgba(244, 217, 166, 0.5);
+  box-shadow: 0 0 24px rgba(244, 217, 166, 0.22);
+}
+
+.cd-cell--sec::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid rgba(244, 217, 166, 0.45);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cd-cell--sec.is-pulse::after {
+  animation: secRingPulse 0.85s var(--ease) forwards;
+}
+
+@keyframes secRingPulse {
+  0% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.16);
+  }
+}
+
+.cd-val {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: var(--font-norsal);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 7vw, 2.1rem);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  overflow: hidden;
+  height: 1.2em;
+}
+
+.cd-row.is-urgent .cd-val {
+  color: var(--rose-2);
+}
+
+.cd-digit {
+  position: relative;
+  display: inline-block;
+  width: 0.62em;
+  height: 1.2em;
+  text-align: center;
+  overflow: hidden;
+}
+
+.cd-digit-in {
+  display: block;
+  animation: digitRise 380ms var(--ease) both;
+}
+
+@keyframes digitRise {
+  from {
+    transform: translateY(55%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.cd-unit {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-norsal);
+  font-size: 0.68rem;
+  color: var(--ink-3);
+}
+
+.cd-started {
+  margin: 0;
+  font-family: var(--font-norsal);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 5.5vw, 1.8rem);
+  color: var(--rose-2);
+  text-shadow: 0 0 28px rgba(244, 217, 166, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cd-digit-in {
+    animation: none !important;
+  }
+  .cd-cell--sec::after {
+    display: none;
+  }
+}

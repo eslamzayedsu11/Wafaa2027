@@ -1,0 +1,36 @@
+.midnight-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(11, 3, 6, 0.82);
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-io);
+  cursor: pointer;
+}
+
+.midnight-overlay.is-open {
+  opacity: 1;
+}
+
+.midnight-overlay.is-leaving {
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-io);
+  pointer-events: none;
+}
+
+.midnight-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.midnight-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}

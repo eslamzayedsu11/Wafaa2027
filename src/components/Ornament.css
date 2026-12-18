@@ -1,0 +1,45 @@
+.orn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 auto 22px;
+}
+
+.orn-line {
+  display: block;
+  width: min(84px, 20vw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--line), transparent);
+}
+
+.orn-diamond {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border: 1px solid rgba(227, 176, 160, 0.55);
+  transform: rotate(45deg);
+  flex: none;
+}
+
+.orn.is-draw .orn-line {
+  transform: scaleX(0);
+  transition: transform 0.9s var(--ease);
+}
+
+.orn.is-draw.in .orn-line {
+  transform: scaleX(1);
+}
+
+.orn.is-draw .orn-diamond {
+  opacity: 0;
+  transform: rotate(45deg) scale(0.3);
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.65s var(--ease-back);
+}
+
+.orn.is-draw.in .orn-diamond {
+  opacity: 1;
+  transform: rotate(45deg) scale(1);
+}

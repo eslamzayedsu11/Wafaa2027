@@ -1,0 +1,96 @@
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: radial-gradient(
+    125% 95% at 50% -18%,
+    #3a0a1a 0%,
+    #1a050d 40%,
+    #0b0306 74%,
+    #0b0306 100%
+  );
+}
+
+.bg-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+}
+
+.bg-glow-1 {
+  width: 78vmax;
+  height: 78vmax;
+  top: -34vmax;
+  right: -24vmax;
+  opacity: 0.42;
+  background: radial-gradient(circle, rgba(150, 30, 70, 0.55), rgba(150, 30, 70, 0) 66%);
+  animation: glowDrift1 28s ease-in-out infinite alternate;
+  transition: opacity 0.8s var(--ease);
+}
+
+.bg.is-warm .bg-glow-1 {
+  opacity: 0.62;
+}
+
+.bg-glow-2 {
+  width: 64vmax;
+  height: 64vmax;
+  bottom: -28vmax;
+  left: -18vmax;
+  opacity: 0.3;
+  background: radial-gradient(circle, rgba(227, 168, 147, 0.5), rgba(227, 168, 147, 0) 66%);
+  animation: glowDrift2 34s ease-in-out infinite alternate;
+}
+
+@keyframes glowDrift1 {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-4vmax, 3vmax, 0) scale(1.08);
+  }
+}
+
+@keyframes glowDrift2 {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(4vmax, -3vmax, 0) scale(1.06);
+  }
+}
+
+.bg-grain {
+  position: absolute;
+  inset: -20%;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.bg-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    78% 62% at 50% 42%,
+    rgba(11, 3, 6, 0) 38%,
+    rgba(6, 2, 3, 0.62) 100%
+  );
+}
+
+#ambient {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-glow {
+    animation: none !important;
+  }
+}
