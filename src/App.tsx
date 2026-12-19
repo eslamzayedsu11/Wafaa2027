@@ -12,9 +12,11 @@ import { useCountdown } from './hooks/useCountdown';
 import { useLiteMode } from './hooks/useLiteMode';
 import { usePointerFine } from './hooks/usePointerFine';
 import { useReducedMotion } from './hooks/useReducedMotion';
+import { BirthdateLock } from './screens/BirthdateLock';
 import { Gate } from './screens/Gate';
 import { Intro } from './screens/Intro';
 import { BestMemories } from './sections/BestMemories';
+import { Dreams2027 } from './sections/Dreams2027';
 import { Finale } from './sections/Finale';
 import { Hero } from './sections/Hero';
 import { HugSection } from './sections/HugSection';
@@ -24,7 +26,7 @@ import { MidnightMoment } from './sections/MidnightMoment';
 import { Surprise } from './sections/Surprise';
 import { Wishes } from './sections/Wishes';
 
-type Phase = 'gate' | 'intro' | 'site';
+type Phase = 'lock' | 'gate' | 'intro' | 'site';
 
 const VALID_HASHES = new Set([
   '#top',
@@ -35,6 +37,7 @@ const VALID_HASHES = new Set([
   '#surprise',
   '#finale',
   '#hug',
+  '#dreams-2027',
 ]);
 
 const getInitialHash = (): string => {
@@ -67,7 +70,7 @@ function Experience({
   onLightboxChange,
 }: ExperienceProps) {
   const skipIntro = Boolean(initialHash);
-  const [phase, setPhase] = useState<Phase>(skipIntro ? 'site' : 'gate');
+  const [phase, setPhase] = useState<Phase>(skipIntro ? 'site' : 'lock');
   const [lightboxKey, setLightboxKey] = useState<GalleryPhotoKey | null>(null);
   const [midnightPending, setMidnightPending] = useState<boolean>(false);
   const [midnightOpen, setMidnightOpen] = useState<boolean>(false);
@@ -119,6 +122,10 @@ function Experience({
 
   const countdown = useCountdown(handleCrossZero);
 
+  const handleUnlocked = useCallback(() => {
+    setPhase('gate');
+  }, []);
+
   const handleGatePassed = useCallback(() => {
     setPhase('intro');
   }, []);
@@ -156,8 +163,14 @@ function Experience({
     <>
       {!skipIntro ? (
         <>
-          <Gate
+          <BirthdateLock
             fontsReady={fontsReady}
+            lite={lite}
+            reduced={reduced}
+            onUnlocked={handleUnlocked}
+          />
+          <Gate
+            fontsReady={fontsReady && phase !== 'lock'}
             lite={lite}
             reduced={reduced}
             pointerFine={pointerFine}
@@ -194,6 +207,8 @@ function Experience({
         <Finale lite={lite} reduced={reduced} />
 
         <HugSection reduced={reduced} onWarmBg={onWarmBg} />
+
+        <Dreams2027 />
       </main>
 
       <Lightbox
@@ -220,7 +235,7 @@ export default function App() {
 
   const [fontsReady, setFontsReady] = useState<boolean>(false);
   const [warmBg, setWarmBg] = useState<boolean>(false);
-  const [phase, setPhase] = useState<Phase>(() => (getInitialHash() ? 'site' : 'gate'));
+  const [phase, setPhase] = useState<Phase>(() => (getInitialHash() ? 'site' : 'lock'));
   const [lightboxOpen, setLightboxOpen] = useState<boolean>(false);
 
   const initialHashRef = useRef<string>(getInitialHash());
