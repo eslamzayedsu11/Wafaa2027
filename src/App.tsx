@@ -23,6 +23,7 @@ import { HugSection } from './sections/HugSection';
 import { Letter } from './sections/Letter';
 import { Memories } from './sections/Memories';
 import { MidnightMoment } from './sections/MidnightMoment';
+import { OurMeals } from './sections/OurMeals';
 import { Surprise } from './sections/Surprise';
 import { Wishes } from './sections/Wishes';
 
@@ -33,6 +34,7 @@ const VALID_HASHES = new Set([
   '#best-memories',
   '#letter',
   '#memories',
+  '#our-meals',
   '#wishes',
   '#surprise',
   '#finale',
@@ -199,6 +201,8 @@ function Experience({
           onOpenPhoto={handleOpenPhoto}
           registerFrameRef={registerFrameRef}
         />
+
+        <OurMeals reduced={reduced} />
 
         <Wishes pointerFine={pointerFine} />
 

@@ -21,6 +21,8 @@ interface BirthdateLockProps {
 const WAFAA_TARGET: DateValue = { day: 15, month: 8, year: 2005 };
 const ESLAM_TARGET: DateValue = { day: 3, month: 9, year: 2002 };
 
+const LOCK_BG = 'photos/lock-bg.jpg';
+const LOCK_BG_FALLBACK = 'assets/aistudio/file_00000000a8789210a0cfb5f0d995c296_11b6bed7.png';
 const WAFAA_AVATAR = 'photos/wafaa-lock.jpg';
 const WAFAA_FALLBACK = 'assets/aistudio/IMG-20260402-WA0011_5420ebb6.jpg';
 const ESLAM_AVATAR = 'photos/eslam-lock.jpg';
@@ -317,8 +319,9 @@ const sameDate = (a: DateValue, b: DateValue): boolean =>
   a.day === b.day && a.month === b.month && a.year === b.year;
 
 export function BirthdateLock({ fontsReady, lite, reduced, onUnlocked }: BirthdateLockProps) {
-  const [wafaaDate, setWafaaDate] = useState<DateValue>({ day: 1, month: 1, year: 2000 });
-  const [eslamDate, setEslamDate] = useState<DateValue>({ day: 1, month: 1, year: 2000 });
+  const [wafaaDate, setWafaaDate] = useState<DateValue>({ day: 1, month: 8, year: 2005 });
+  const [eslamDate, setEslamDate] = useState<DateValue>({ day: 1, month: 9, year: 2002 });
+  const [bgSrc, setBgSrc] = useState<string>(() => asset(LOCK_BG));
   const [wafaaStatus, setWafaaStatus] = useState<'neutral' | 'ok' | 'bad'>('neutral');
   const [eslamStatus, setEslamStatus] = useState<'neutral' | 'ok' | 'bad'>('neutral');
   const [feedback, setFeedback] = useState<string>('');
@@ -422,24 +425,47 @@ export function BirthdateLock({ fontsReady, lite, reduced, onUnlocked }: Birthda
       aria-modal="true"
       aria-label="بوابة الدخول الخاصة"
     >
-      <FloatingHearts count={8} lite={lite} seed={11} />
+      <div className="bd-bg" aria-hidden="true">
+        <img
+          className="bd-bg-blur"
+          src={bgSrc}
+          alt=""
+          loading="eager"
+          decoding="async"
+        />
+        <img
+          className="bd-bg-img"
+          src={bgSrc}
+          alt=""
+          loading="eager"
+          decoding="async"
+          onError={() => {
+            const fb = asset(LOCK_BG_FALLBACK);
+            if (bgSrc !== fb) setBgSrc(fb);
+          }}
+        />
+        <div className="bd-bg-scrim" />
+      </div>
+      <FloatingHearts count={6} lite={lite} seed={11} />
       <div className="bd-glow" aria-hidden="true" />
 
       <div className="bd-shell">
         <div className="bd-header">
-          <div className={`bd-lock-icon ${unlocked ? 'is-open' : ''}`.trim()} aria-hidden="true">
-            <svg viewBox="0 0 28 28">
-              <path
-                className="bd-shackle"
-                d="M9 12V8.5C9 5.74 11.24 3.5 14 3.5C16.76 3.5 19 5.74 19 8.5V12"
-              />
-              <rect x="6" y="12" width="16" height="12" rx="3.5" className="bd-body" />
-              <circle cx="14" cy="18" r="1.6" className="bd-keyhole" />
-            </svg>
+          <div className="bd-title-row">
+            <div className={`bd-lock-icon ${unlocked ? 'is-open' : ''}`.trim()} aria-hidden="true">
+              <svg viewBox="0 0 28 28">
+                <path
+                  className="bd-shackle"
+                  d="M9 12V8.5C9 5.74 11.24 3.5 14 3.5C16.76 3.5 19 5.74 19 8.5V12"
+                />
+                <rect x="6" y="12" width="16" height="12" rx="3.5" className="bd-body" />
+                <circle cx="14" cy="18" r="1.6" className="bd-keyhole" />
+              </svg>
+            </div>
+            <h1 className="bd-title">المكان ده لينا إحنا بس</h1>
           </div>
           <Ornament draw shown={fontsReady} className="bd-orn" />
-          <h1 className="bd-title">المكان ده لينا إحنا بس</h1>
-          <p className="bd-sub">اضبطوا العدادات على تواريخ ميلادنا عشان البوابة تفتح</p>
+          <p className="bd-sub">الشهر والسنة جاهزين.. اضبطوا اليوم بس عشان البوابة تفتح</p>
         </div>
 
         <div className={`bd-grid ${isShaking && !unlocked ? 'is-shake' : ''}`.trim()}>
@@ -495,7 +521,7 @@ export function BirthdateLock({ fontsReady, lite, reduced, onUnlocked }: Birthda
                   {feedback}
                 </p>
               ) : (
-                <p className="bd-hint">اسحبي الرقم لفوق أو تحت، أو استخدمي الأسهم</p>
+                <p className="bd-hint">اسحبي اليوم لفوق أو تحت، أو دوسي الأسهم</p>
               )}
             </div>
 

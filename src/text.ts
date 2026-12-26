@@ -55,6 +55,11 @@ export const TEXT = {
   bestMemoriesTitle: 'احلى ذكريات لينا سوا',
   bestMemoriesHint: 'اسحبي الصورة',
 
+  // Our Meals deck
+  mealsKicker: 'أكلنا سوا',
+  mealsTitle: 'أكلات كلناها سوا',
+  mealsHint: 'اسحبي الصورة',
+
   // Memories (§10)
   memoriesKicker: 'ذكرياتنا',
   memoriesTitle: 'شوية لحظات من حكايتنا',
