@@ -1,7 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { burstHearts } from '../components/burst';
-import { FloatingHearts } from '../components/FloatingHearts';
-import { Ornament } from '../components/Ornament';
 import { asset } from '../config';
 import './BirthdateLock.css';
 
@@ -23,28 +21,24 @@ const ESLAM_TARGET: DateValue = { day: 3, month: 9, year: 2002 };
 
 const LOCK_BG = 'photos/lock-bg.jpg';
 const LOCK_BG_FALLBACK = 'assets/aistudio/file_00000000a8789210a0cfb5f0d995c296_11b6bed7.png';
-const WAFAA_AVATAR = 'photos/wafaa-lock.jpg';
-const WAFAA_FALLBACK = 'assets/aistudio/IMG-20260402-WA0011_5420ebb6.jpg';
-const ESLAM_AVATAR = 'photos/eslam-lock.jpg';
-const ESLAM_FALLBACK = 'assets/aistudio/IMG_20251030_131029_657_b7b5540d.webp';
 
 const WRONG_BOTH_JOKES = [
-  'لا يا جدعان ده أنتم بتهزروا.. ده أنتم داخلين محل تاني ولا إيه؟ 😂',
-  'التاريخين غلط خالص! قولوا الصراحة.. أنتم جواسيس صح؟ 🕵️‍♂️😂',
-  'يا ساتر.. لا تاريخها ولا تاريخه؟ إحنا كده محتاجين تحاليل ذاكرة 😅',
+  'لا يا جدعان ده أنتم بتهزروا.. داخلين محل تاني ولا إيه؟ 😂',
+  'التاريخين غلط! قولوا الصراحة.. أنتم جواسيس صح؟ 🕵️‍♂️😂',
+  'يا ساتر.. لا يومها ولا يومه؟ محتاجين فيتامين ذاكرة 😅',
   'ممنوع الدخول يا فندم.. الموقع ده لأصحاب الشأن فقط 😂🔒',
 ];
 
 const WRONG_ESLAM_JOKES = [
-  'حافظة تاريخك صح يا قمر.. بس ناسية تاريخ ميلاد إسلام؟ هتزعلني دي 😂',
-  'بتاعتك مظبوطة ١٠٠٪.. بس الراجل اللي فوق ده اتولد إمتى بقى؟ 😅',
-  'إسلام هيزعل لو شاف المحاولة دي.. ركّزي في يوم ميلاده تاني 😂',
+  'حافظة يومك صح يا قمر.. بس ناسية يوم ميلاد إسلام؟ 😂',
+  'يومك مظبوط ١٠٠٪.. بس الراجل اللي في الصورة اتولد يوم إيه؟ 😅',
+  'إسلام هيزعل كده.. ركّزي في يوم ميلاده تاني 😂',
 ];
 
 const WRONG_WAFAA_JOKES = [
-  'إيه ده! تاريخ إسلام صح وناسي تاريخ وفاء؟ استعد للعقاب 😂',
-  'تاريخ إسلام تمام.. بس يا ويلك لو وفاء عرفت إنك لسه مجبتش يوم ميلادها! 😅',
-  'ركّز شوية يا بطل.. القمر اللي صورتها فوق دي اتولدت يوم إيه؟ 😂',
+  'إيه ده! يوم إسلام صح وناسي يوم وفاء؟ استعد للعقاب 😂',
+  'يوم إسلام تمام.. بس يا ويلك لو وفاء شافت المحاولة دي! 😅',
+  'ركّز شوية يا بطل.. القمر اللي في الصورة اتولدت يوم إيه؟ 😂',
 ];
 
 const SUCCESS_TITLE = 'أيووووه كده! طلعوا إنتوا بجد مش جواسيس 😂❤️';
@@ -63,25 +57,18 @@ function wrap(value: number, min: number, max: number): number {
   return ((((value - min) % span) + span) % span) + min;
 }
 
-interface CounterDrumProps {
-  label: string;
-  value: number;
-  min: number;
-  max: number;
-  pad?: number;
-  disabled?: boolean;
-  onChange: (next: number) => void;
+const sameDate = (a: DateValue, b: DateValue): boolean =>
+  a.day === b.day && a.month === b.month && a.year === b.year;
+
+interface DayDialProps {
+  name: string;
+  value: DateValue;
+  status: 'neutral' | 'ok' | 'bad';
+  disabled: boolean;
+  onChange: (next: DateValue) => void;
 }
 
-function CounterDrum({
-  label,
-  value,
-  min,
-  max,
-  pad = 2,
-  disabled = false,
-  onChange,
-}: CounterDrumProps) {
+function DayDial({ name, value, status, disabled, onChange }: DayDialProps) {
   const [tick, setTick] = useState<{ dir: 'up' | 'down'; key: number }>({ dir: 'up', key: 0 });
   const dragRef = useRef<{ active: boolean; startY: number; acc: number }>({
     active: false,
@@ -89,15 +76,15 @@ function CounterDrum({
     acc: 0,
   });
 
-  const step = useCallback(
+  const stepDay = useCallback(
     (delta: number) => {
       if (disabled) return;
-      const next = wrap(value + delta, min, max);
+      const nextDay = wrap(value.day + delta, 1, 31);
       setTick((prev) => ({ dir: delta > 0 ? 'up' : 'down', key: prev.key + 1 }));
       safeVibrate(6);
-      onChange(next);
+      onChange({ ...value, day: nextDay });
     },
-    [disabled, max, min, onChange, value],
+    [disabled, onChange, value],
   );
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -113,15 +100,14 @@ function CounterDrum({
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!dragRef.current.active || disabled) return;
     const dy = e.clientY - dragRef.current.startY;
-    const threshold = 22;
+    const threshold = 20;
     const steps = Math.trunc((dy - dragRef.current.acc) / threshold);
     if (steps !== 0) {
       dragRef.current.acc += steps * threshold;
-      // Dragging up increases value, dragging down decreases
-      const next = wrap(value - steps, min, max);
+      const nextDay = wrap(value.day - steps, 1, 31);
       setTick((prev) => ({ dir: steps < 0 ? 'up' : 'down', key: prev.key + 1 }));
       safeVibrate(5);
-      onChange(next);
+      onChange({ ...value, day: nextDay });
     }
   };
 
@@ -136,109 +122,8 @@ function CounterDrum({
     }
   };
 
-  const onWheel = (e: React.WheelEvent<HTMLDivElement>) => {
-    if (disabled) return;
-    if (Math.abs(e.deltaY) < 4) return;
-    step(e.deltaY < 0 ? 1 : -1);
-  };
-
-  const formatted = String(value).padStart(pad, '0');
-  const prevVal = String(wrap(value - 1, min, max)).padStart(pad, '0');
-  const nextVal = String(wrap(value + 1, min, max)).padStart(pad, '0');
-
-  return (
-    <div className={`bd-drum ${disabled ? 'is-disabled' : ''}`.trim()}>
-      <span className="bd-drum-label">{label}</span>
-
-      <button
-        type="button"
-        className="bd-step-btn"
-        aria-label={`زيادة ${label}`}
-        disabled={disabled}
-        onClick={() => step(1)}
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M6 15l6-6 6 6" />
-        </svg>
-      </button>
-
-      <div
-        className="bd-window"
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerEnd}
-        onPointerCancel={onPointerEnd}
-        onWheel={onWheel}
-        role="spinbutton"
-        aria-label={label}
-        aria-valuenow={value}
-        aria-valuemin={min}
-        aria-valuemax={max}
-        tabIndex={disabled ? -1 : 0}
-        onKeyDown={(e) => {
-          if (e.key === 'ArrowUp') {
-            e.preventDefault();
-            step(1);
-          } else if (e.key === 'ArrowDown') {
-            e.preventDefault();
-            step(-1);
-          }
-        }}
-      >
-        <span className="bd-ghost bd-ghost--top" aria-hidden="true">
-          {nextVal}
-        </span>
-        <span
-          key={tick.key}
-          className={`bd-digit ${tick.key > 0 ? `is-tick-${tick.dir}` : ''}`.trim()}
-        >
-          {formatted}
-        </span>
-        <span className="bd-ghost bd-ghost--bot" aria-hidden="true">
-          {prevVal}
-        </span>
-      </div>
-
-      <button
-        type="button"
-        className="bd-step-btn"
-        aria-label={`تقليل ${label}`}
-        disabled={disabled}
-        onClick={() => step(-1)}
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M6 9l6 6 6-6" />
-        </svg>
-      </button>
-    </div>
-  );
-}
-
-interface PersonCardProps {
-  name: string;
-  roleLabel: string;
-  avatarSrc: string;
-  avatarFallback: string;
-  value: DateValue;
-  status: 'neutral' | 'ok' | 'bad';
-  disabled: boolean;
-  onChange: (next: DateValue) => void;
-}
-
-function PersonDateCard({
-  name,
-  roleLabel,
-  avatarSrc,
-  avatarFallback,
-  value,
-  status,
-  disabled,
-  onChange,
-}: PersonCardProps) {
-  const [src, setSrc] = useState<string>(() => asset(avatarSrc));
-
   const cardCls = [
-    'bd-person',
+    'bd-dial-card',
     status === 'ok' ? 'is-ok' : '',
     status === 'bad' ? 'is-bad' : '',
   ]
@@ -246,79 +131,86 @@ function PersonDateCard({
     .join(' ');
 
   return (
-    <article className={cardCls}>
-      <div className="bd-person-head">
-        <div className="bd-avatar-ring">
-          <img
-            className="bd-avatar"
-            src={src}
-            alt={name}
-            width={420}
-            height={420}
-            decoding="async"
-            loading="eager"
-            onError={() => {
-              const fb = asset(avatarFallback);
-              if (src !== fb) setSrc(fb);
-            }}
-          />
-          {status === 'ok' ? (
-            <span className="bd-badge bd-badge--ok" aria-label="صح">
-              <svg viewBox="0 0 20 20" aria-hidden="true">
-                <path d="M4.5 10.5l3.5 3.5 7.5-8" />
-              </svg>
-            </span>
-          ) : null}
-        </div>
-        <div className="bd-person-meta">
-          <span className="bd-person-role">{roleLabel}</span>
-          <h2 className="bd-person-name">{name}</h2>
-        </div>
+    <div className={cardCls}>
+      <div className="bd-dial-top">
+        <span className="bd-dial-name">{name}</span>
+        {status === 'ok' ? (
+          <span className="bd-ok-dot" aria-label="صح">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3.5 8.5l3 3 6-6.5" />
+            </svg>
+          </span>
+        ) : (
+          <span className="bd-dial-fixed" dir="ltr">
+            {String(value.month).padStart(2, '0')} / {value.year}
+          </span>
+        )}
       </div>
 
-      <div className="bd-dials" dir="ltr">
-        <CounterDrum
-          label="يوم"
-          value={value.day}
-          min={1}
-          max={31}
-          pad={2}
+      <div className="bd-stepper" dir="ltr">
+        <button
+          type="button"
+          className="bd-sbtn"
+          aria-label={`تقليل يوم ميلاد ${name}`}
           disabled={disabled}
-          onChange={(day) => onChange({ ...value, day })}
-        />
-        <span className="bd-sep" aria-hidden="true">
-          /
-        </span>
-        <CounterDrum
-          label="شهر"
-          value={value.month}
-          min={1}
-          max={12}
-          pad={2}
+          onClick={() => stepDay(-1)}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 12h12" />
+          </svg>
+        </button>
+
+        <div
+          className="bd-num-window"
+          role="spinbutton"
+          aria-label={`يوم ميلاد ${name}`}
+          aria-valuenow={value.day}
+          aria-valuemin={1}
+          aria-valuemax={31}
+          tabIndex={disabled ? -1 : 0}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerEnd}
+          onPointerCancel={onPointerEnd}
+          onWheel={(e) => {
+            if (disabled || Math.abs(e.deltaY) < 4) return;
+            stepDay(e.deltaY < 0 ? 1 : -1);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowUp' || e.key === 'ArrowRight') {
+              e.preventDefault();
+              stepDay(1);
+            } else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') {
+              e.preventDefault();
+              stepDay(-1);
+            }
+          }}
+        >
+          <span
+            key={tick.key}
+            className={`bd-num ${tick.key > 0 ? `is-tick-${tick.dir}` : ''}`.trim()}
+          >
+            {String(value.day).padStart(2, '0')}
+          </span>
+        </div>
+
+        <button
+          type="button"
+          className="bd-sbtn"
+          aria-label={`زيادة يوم ميلاد ${name}`}
           disabled={disabled}
-          onChange={(month) => onChange({ ...value, month })}
-        />
-        <span className="bd-sep" aria-hidden="true">
-          /
-        </span>
-        <CounterDrum
-          label="سنة"
-          value={value.year}
-          min={1998}
-          max={2008}
-          pad={4}
-          disabled={disabled}
-          onChange={(year) => onChange({ ...value, year })}
-        />
+          onClick={() => stepDay(1)}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 6v12M6 12h12" />
+          </svg>
+        </button>
       </div>
-    </article>
+    </div>
   );
 }
 
-const sameDate = (a: DateValue, b: DateValue): boolean =>
-  a.day === b.day && a.month === b.month && a.year === b.year;
-
-export function BirthdateLock({ fontsReady, lite, reduced, onUnlocked }: BirthdateLockProps) {
+export function BirthdateLock({ fontsReady, reduced, onUnlocked }: BirthdateLockProps) {
   const [wafaaDate, setWafaaDate] = useState<DateValue>({ day: 1, month: 8, year: 2005 });
   const [eslamDate, setEslamDate] = useState<DateValue>({ day: 1, month: 9, year: 2002 });
   const [bgSrc, setBgSrc] = useState<string>(() => asset(LOCK_BG));
@@ -386,7 +278,7 @@ export function BirthdateLock({ fontsReady, lite, reduced, onUnlocked }: Birthda
       timersRef.current.push(
         window.setTimeout(() => {
           proceedToGate();
-        }, 2900),
+        }, 2800),
       );
       return;
     }
@@ -406,16 +298,6 @@ export function BirthdateLock({ fontsReady, lite, reduced, onUnlocked }: Birthda
     }
   };
 
-  const handleWafaaChange = (next: DateValue) => {
-    setWafaaDate(next);
-    if (wafaaStatus !== 'neutral') setWafaaStatus('neutral');
-  };
-
-  const handleEslamChange = (next: DateValue) => {
-    setEslamDate(next);
-    if (eslamStatus !== 'neutral') setEslamStatus('neutral');
-  };
-
   if (gone) return null;
 
   return (
@@ -425,79 +307,44 @@ export function BirthdateLock({ fontsReady, lite, reduced, onUnlocked }: Birthda
       aria-modal="true"
       aria-label="بوابة الدخول الخاصة"
     >
+      {/* Full-bleed crystal-clear couple New Year 2027 photo background */}
       <div className="bd-bg" aria-hidden="true">
-        <img
-          className="bd-bg-blur"
-          src={bgSrc}
-          alt=""
-          loading="eager"
-          decoding="async"
-        />
-        <img
-          className="bd-bg-img"
-          src={bgSrc}
-          alt=""
-          loading="eager"
-          decoding="async"
-          onError={() => {
-            const fb = asset(LOCK_BG_FALLBACK);
-            if (bgSrc !== fb) setBgSrc(fb);
-          }}
-        />
-        <div className="bd-bg-scrim" />
+        <img className="bd-bg-blur" src={bgSrc} alt="" loading="eager" decoding="async" />
+        <div className="bd-bg-stage">
+          <img
+            className="bd-bg-img"
+            src={bgSrc}
+            alt=""
+            loading="eager"
+            decoding="async"
+            onError={() => {
+              const fb = asset(LOCK_BG_FALLBACK);
+              if (bgSrc !== fb) setBgSrc(fb);
+            }}
+          />
+          <div className="bd-bg-scrim" />
+        </div>
       </div>
-      <FloatingHearts count={6} lite={lite} seed={11} />
-      <div className="bd-glow" aria-hidden="true" />
 
-      <div className="bd-shell">
-        <div className="bd-header">
-          <div className="bd-title-row">
-            <div className={`bd-lock-icon ${unlocked ? 'is-open' : ''}`.trim()} aria-hidden="true">
-              <svg viewBox="0 0 28 28">
-                <path
-                  className="bd-shackle"
-                  d="M9 12V8.5C9 5.74 11.24 3.5 14 3.5C16.76 3.5 19 5.74 19 8.5V12"
-                />
-                <rect x="6" y="12" width="16" height="12" rx="3.5" className="bd-body" />
-                <circle cx="14" cy="18" r="1.6" className="bd-keyhole" />
-              </svg>
-            </div>
+      {/* Ultra-clean transparent floating overlay docked at bottom dark-suit zone */}
+      <div className="bd-overlay">
+        <div className="bd-head">
+          <div className="bd-title-line">
+            <svg
+              className={`bd-lock-glyph ${unlocked ? 'is-open' : ''}`.trim()}
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                className="bd-shackle"
+                d="M8 10V7.5a4 4 0 0 1 8 0V10"
+              />
+              <rect x="5" y="10" width="14" height="10" rx="2.8" className="bd-lock-body" />
+              <circle cx="12" cy="15" r="1.3" fill="#fff1cf" />
+            </svg>
             <h1 className="bd-title">المكان ده لينا إحنا بس</h1>
           </div>
-          <Ornament draw shown={fontsReady} className="bd-orn" />
-          <p className="bd-sub">الشهر والسنة جاهزين.. اضبطوا اليوم بس عشان البوابة تفتح</p>
-        </div>
-
-        <div className={`bd-grid ${isShaking && !unlocked ? 'is-shake' : ''}`.trim()}>
-          <PersonDateCard
-            name="وفاء"
-            roleLabel="تاريخ ميلاد"
-            avatarSrc={WAFAA_AVATAR}
-            avatarFallback={WAFAA_FALLBACK}
-            value={wafaaDate}
-            status={wafaaStatus}
-            disabled={unlocked}
-            onChange={handleWafaaChange}
-          />
-
-          <div className="bd-bridge" aria-hidden="true">
-            <span className="bd-bridge-line" />
-            <svg className="bd-bridge-heart" viewBox="0 0 32 32">
-              <use href="#h" fill="url(#bigHeartGrad)" />
-            </svg>
-            <span className="bd-bridge-line" />
-          </div>
-
-          <PersonDateCard
-            name="إسلام"
-            roleLabel="تاريخ ميلاد"
-            avatarSrc={ESLAM_AVATAR}
-            avatarFallback={ESLAM_FALLBACK}
-            value={eslamDate}
-            status={eslamStatus}
-            disabled={unlocked}
-            onChange={handleEslamChange}
-          />
+          <p className="bd-sub">كمّلي يوم ميلاد كل واحد فينا عشان البوابة تفتح</p>
         </div>
 
         {unlocked ? (
@@ -507,33 +354,66 @@ export function BirthdateLock({ fontsReady, lite, reduced, onUnlocked }: Birthda
             <button
               ref={btnRef}
               type="button"
-              className="pill-btn bd-cta"
+              className="bd-cta is-unlocked"
               onClick={proceedToGate}
             >
               يلا بينا جوّا ❤️
             </button>
           </div>
         ) : (
-          <div className="bd-footer">
+          <>
+            <div className={`bd-row ${isShaking ? 'is-shake' : ''}`.trim()}>
+              <DayDial
+                name="وفاء"
+                value={wafaaDate}
+                status={wafaaStatus}
+                disabled={unlocked}
+                onChange={(next) => {
+                  setWafaaDate(next);
+                  if (wafaaStatus !== 'neutral') setWafaaStatus('neutral');
+                }}
+              />
+
+              <span className="bd-heart-sep" aria-hidden="true">
+                <svg viewBox="0 0 32 32">
+                  <use href="#h" fill="url(#bigHeartGrad)" />
+                </svg>
+              </span>
+
+              <DayDial
+                name="إسلام"
+                value={eslamDate}
+                status={eslamStatus}
+                disabled={unlocked}
+                onChange={(next) => {
+                  setEslamDate(next);
+                  if (eslamStatus !== 'neutral') setEslamStatus('neutral');
+                }}
+              />
+            </div>
+
             <div className="bd-feedback-slot" aria-live="polite">
               {feedback ? (
                 <p key={feedbackKey} className="bd-feedback">
                   {feedback}
                 </p>
               ) : (
-                <p className="bd-hint">اسحبي اليوم لفوق أو تحت، أو دوسي الأسهم</p>
+                <span className="bd-hint">اختاري اليوم بالزرارين أو اسحبي الرقم</span>
               )}
             </div>
 
             <button
               ref={btnRef}
               type="button"
-              className="pill-btn bd-cta"
+              className="bd-cta"
               onClick={handleSubmit}
             >
-              افتحي البوابة
+              <span>افتحي البوابة</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 6l-6 6 6 6" />
+              </svg>
             </button>
-          </div>
+          </>
         )}
       </div>
     </div>
